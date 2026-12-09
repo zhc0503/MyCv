@@ -30,6 +30,16 @@
 #   增加了AnthropicClaude的分流规则
 #   多AI反复优化规则
 # 
+# 2026年12月09日 周三 12:57
+#   整体优化 CV 策略
+#   更新老旧规则
+# 
+# 2026年12月09日 周三 13:45
+#   增加Tiktok分流规测
+#   优化总体分流策略
+# 
+# 
+# 
 # 【Ctrl + /】 = 快速多行注释/取消注释
 # 
 # 🛠️━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 基础连接设置 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━🛠️
@@ -212,7 +222,8 @@ rule-providers:                                   # 声明远程规则提供者�
 
   秋风规则:                                        # 规则集的唯一名称（由您自定义，用于后续 rules 引用）
     type: http                                    # 获取方式：http（表示通过网络链接获取）
-    behavior: classical                           # 行为模式：classical（经典模式，支持 DOMAIN, IP-CIDR 等多种规则混合）
+    behavior: domain                              # AWAvenue-Ads-Rule-Clash.yaml 在官方定义中属于 domain 规则集
+    format: yaml
     url: "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml"  # 远程规则文件的 Raw 链接，即数据的真实来源
     path: ./rules/awavenue-ads.yaml               # 本地存储路径：下载后的规则文件会保存在 Clash 根目录的 rules 文件夹下
     interval: 86400                               # 更新间隔：86400 秒（即 24 小时），Clash 会每隔一天自动检查并下载最新规则
@@ -276,7 +287,6 @@ rules:
 # - DOMAIN-SUFFIX,gemini.google.com,🇺🇸 美国策略             # Gemini AI 聊天网页版
 # - DOMAIN-SUFFIX,generativeai.google,🇺🇸 美国策略           # 生成式 AI 技术展示页
 # - DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,🇺🇸 美国策略 # AI 后台预加载服务
-# - DOMAIN-SUFFIX,apis.google.com,🇺🇸 美国策略               # Google 核心 API 调用
 # - DOMAIN-KEYWORD,colab,🇺🇸 美国策略                        # Google Colab 实验脚本
 # - DOMAIN-KEYWORD,developerprofiles,🇺🇸 美国策略           # 开发者资料中心
 # - DOMAIN-KEYWORD,generativelanguage,🇺🇸 美国策略          # 生成式语言模型接口
@@ -328,6 +338,43 @@ rules:
 
 
 
+# 👻━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ TikTok ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━👻
+# 
+# 【Ctrl + /】 = 快速多行注释/取消注释
+# 新加坡节点本身是 TikTok 亚太总部所在地，不仅视频加载快，而且风控相对宽松、不易出现黑屏或无网络提示。
+
+# --- 核心主站与 API（覆盖网页版、客户端及美/欧独立分区接口）---
+- DOMAIN-SUFFIX,tiktok.com,🇸🇬 新岛策略                  # TikTok 网页版及主域名
+- DOMAIN-SUFFIX,tiktokv.com,🇸🇬 新岛策略                 # TikTok 客户端核心 API 接口
+- DOMAIN-SUFFIX,tiktokv.us,🇸🇬 新岛策略                  # TikTok 美国区独立 API 接口
+- DOMAIN-SUFFIX,tiktokv.eu,🇸🇬 新岛策略                  # TikTok 欧洲区独立 API 接口
+- DOMAIN-SUFFIX,tiktokw.us,🇸🇬 新岛策略                  # TikTok 美国区网页与服务域
+- DOMAIN-SUFFIX,tiktokw.eu,🇸🇬 新岛策略                  # TikTok 欧洲区网页与服务域
+- DOMAIN-SUFFIX,tiktokd.net,🇸🇬 新岛策略                 # TikTok 数据与服务接口
+- DOMAIN-SUFFIX,tiktokd.org,🇸🇬 新岛策略                 # TikTok 服务与配置域名
+- DOMAIN-SUFFIX,tik-tokapi.com,🇸🇬 新岛策略              # TikTok 移动端辅助接口
+
+# --- 视频流、直播与静态资源 CDN（防刷不出视频或网页白屏）---
+- DOMAIN-SUFFIX,tiktokcdn.com,🇸🇬 新岛策略               # 核心视频与图片 CDN
+- DOMAIN-SUFFIX,tiktokcdn-us.com,🇸🇬 新岛策略            # 美国区视频与图片 CDN
+- DOMAIN-SUFFIX,tiktokcdn-eu.com,🇸🇬 新岛策略            # 欧洲区视频与图片 CDN
+- DOMAIN-SUFFIX,tiktokeu-cdn.com,🇸🇬 新岛策略            # 欧洲区补充 CDN
+- DOMAIN-SUFFIX,tiktokrow-cdn.com,🇸🇬 新岛策略           # 其他地区（ROW）补充 CDN
+- DOMAIN-SUFFIX,ttlivecdn.com,🇸🇬 新岛策略               # TikTok 直播视频流 CDN
+- DOMAIN-SUFFIX,ttwstatic.com,🇸🇬 新岛策略               # 网页版前端静态资源（JS/CSS）
+
+# --- 字节海外基础设施与历史兼容域名（登录校验、头像图片、音频）---
+- DOMAIN-SUFFIX,byteoversea.com,🇸🇬 新岛策略             # 字节海外核心基础设施（登录/风控）
+- DOMAIN-SUFFIX,ibytedtos.com,🇸🇬 新岛策略               # 字节海外对象存储（封面/头像）
+- DOMAIN-SUFFIX,ibyteimg.com,🇸🇬 新岛策略                # 字节海外图片 CDN
+- DOMAIN-SUFFIX,muscdn.com,🇸🇬 新岛策略                  # 音频及早期 Musical.ly CDN
+- DOMAIN-SUFFIX,musical.ly,🇸🇬 新岛策略                  # 历史短链及兼容域名
+
+# --- 兜底关键字（可选，TikTok 品牌词极少误伤，遇新区域域名时可取消注释）---
+# - DOMAIN-KEYWORD,tiktok,🇸🇬 新岛策略
+
+
+
 # # 👻━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Binance ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━👻
 # 
 # # 【Ctrl + /】 = 快速多行注释/取消注释
@@ -349,20 +396,6 @@ rules:
 # - DOMAIN-SUFFIX,bntrace.com,🇹🇼 台湾策略  # 币安追踪或分析服务
 # - DOMAIN-SUFFIX,saasexch.cc,🇹🇼 台湾策略  # 币安SaaS交易所服务
 # - DOMAIN-SUFFIX,saasexch.com,🇹🇼 台湾策略  # 币安SaaS交易所主域名
-
-
-
-# 👻━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 本地直连 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━👻
-
-- DOMAIN-SUFFIX,local,DIRECT         # 匹配所有 .local 结尾的本地域名
-- IP-CIDR,127.0.0.0/8,DIRECT         # 环回地址（本机）
-- IP-CIDR,172.16.0.0/12,DIRECT       # 私有 B 类网络地址
-- IP-CIDR,192.168.0.0/16,DIRECT      # 私有 C 类网络地址（家庭内网）
-- IP-CIDR,10.0.0.0/8,DIRECT          # 私有 A 类网络地址
-- IP-CIDR,17.0.0.0/8,DIRECT          # Apple 内部网络地址
-- IP-CIDR,100.64.0.0/10,DIRECT       # 运营商级 NAT 地址
-- IP-CIDR,224.0.0.0/4,DIRECT         # 组播地址
-- IP-CIDR6,fe80::/10,DIRECT          # IPv6 本地链路地址
 
 
 
