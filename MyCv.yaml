@@ -133,7 +133,7 @@ proxy-providers:
 
   Airport_Sakura:
     type: http
-    url: "https://c7a91e3b-84d2-4c6f-9b71-2e8d4a6f3c11.com/sabusuku?token=456e6fc2354d1f6a6f0a588e72778f23"
+    url: "待获取"
     path: ./proxies/airport_Sakura.yaml
     interval: 86400
     health-check: {enable: true, url: http://www.gstatic.com/generate_204, interval: 600}
@@ -141,7 +141,7 @@ proxy-providers:
 
   Airport_Magic:
     type: http
-    url: "https://get.apple-render.top/subscribe?token=5b7ccf8ed393640cd7853fbb795a768a"
+    url: "待获取"
     path: ./proxies/airport_Magic.yaml
     interval: 86400
     health-check: {enable: true, url: http://www.gstatic.com/generate_204, interval: 600}
